@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "pick_implementation": {
+        "title": "Elige un método de autenticación"
+      },
+      "reauth_confirm": {
+        "title": "Volver a autenticar la integración",
+        "description": "Remotsy necesita volver a vincular tu cuenta."
+      }
+    },
+    "abort": {
+      "already_configured": "Esta cuenta de Remotsy ya está configurada.",
+      "authorize_url_timeout": "Se agotó el tiempo al generar la URL de autorización.",
+      "cannot_connect": "No se pudo conectar con la API de Remotsy.",
+      "missing_configuration": "La integración de Remotsy no está configurada. Añade primero unas credenciales de aplicación.",
+      "missing_credentials": "La integración necesita credenciales de aplicación.",
+      "no_account": "El token no pertenece a ninguna cuenta de Remotsy.",
+      "no_url_available": "No hay URL disponible. Consulta la documentación.",
+      "oauth_error": "Se recibieron datos de token no válidos.",
+      "oauth_failed": "Error al obtener el token.",
+      "oauth_timeout": "Se agotó el tiempo al resolver el token de OAuth.",
+      "oauth_unauthorized": "Error de autorización al obtener el token de acceso.",
+      "reauth_successful": "Tu cuenta se vinculó de nuevo.",
+      "user_rejected_authorize": "Se rechazó la autorización: {error}",
+      "wrong_account": "Inicia sesión con la misma cuenta de Remotsy que vinculaste antes."
+    },
+    "create_entry": {
+      "default": "Tu cuenta de Remotsy quedó vinculada."
+    }
+  },
+  "application_credentials": {
+    "description": "Registra un cliente OAuth2 para Home Assistant en la consola de administración de Remotsy ({console_url}) con **{redirect_url}** como URI de redirección y pega aquí el client ID y el secreto que te devuelva. El secreto se muestra una sola vez."
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Conexión con la nube"
+      }
+    },
+    "button": {
+      "firmware_update": {
+        "name": "Instalar actualización de firmware"
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "Ningún dispositivo Remotsy corresponde a {device_id}."
+    },
+    "entry_not_loaded": {
+      "message": "La cuenta de Remotsy de ese dispositivo no está cargada."
+    },
+    "no_power_key": {
+      "message": "El control {remote} no tiene tecla de encendido, así que no se puede encender ni apagar. Usa remote.send_command con alguna de sus teclas."
+    },
+    "unknown_command": {
+      "message": "El control {remote} no tiene ninguna tecla llamada {command}. Teclas disponibles: {commands}."
+    }
+  },
+  "services": {
+    "send_rf": {
+      "name": "Enviar trama RF",
+      "description": "Reproduce una trama de 433MHz por la radio de la placa. Sin pulsos ni código Princeton, la placa repite la última trama que aprendió.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "La placa Remotsy que transmite."
+        },
+        "pulses": {
+          "name": "Pulsos",
+          "description": "Microsegundos con signo: positivo es marca y negativo espacio. Entre 2 y 768 valores, ninguno cero."
+        },
+        "princeton": {
+          "name": "Código Princeton",
+          "description": "Código fijo de un mando tipo PT2262, de 1 a 16777215."
+        },
+        "te": {
+          "name": "Tiempo base",
+          "description": "Duración del pulso base del código Princeton, en microsegundos."
+        },
+        "repeat": {
+          "name": "Repeticiones",
+          "description": "Cuántas veces sale la trama. Los receptores de código fijo esperan varias."
+        },
+        "gap_ms": {
+          "name": "Pausa",
+          "description": "Pausa entre repeticiones, en milisegundos."
+        }
+      }
+    },
+    "learn_rf": {
+      "name": "Aprender trama RF",
+      "description": "Pide a la placa que escuche una trama de 433MHz durante unos diez segundos. Lo que oiga se publica en su tema MQTT, no vuelve a Home Assistant.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "La placa Remotsy que escucha."
+        }
+      }
+    },
+    "set_record_mode": {
+      "name": "Cambiar modo de grabación",
+      "description": "Pone la placa en modo de grabación de infrarrojos, o la devuelve a modo normal.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "La placa Remotsy que cambia de modo."
+        },
+        "mode": {
+          "name": "Modo",
+          "description": "record para capturar códigos, normal para volver a enviarlos."
+        }
+      }
+    }
+  }
+}

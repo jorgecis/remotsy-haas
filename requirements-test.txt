@@ -1,0 +1,3 @@
+# Pins the Home Assistant version the integration is tested against.
+pytest-homeassistant-custom-component==0.13.356
+ruff==0.15.1

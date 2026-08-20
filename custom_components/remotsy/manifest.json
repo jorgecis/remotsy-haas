@@ -1,0 +1,13 @@
+{
+  "domain": "remotsy",
+  "name": "Remotsy",
+  "codeowners": ["@jorgecis"],
+  "config_flow": true,
+  "dependencies": ["application_credentials"],
+  "documentation": "https://github.com/jorgecis/remotsy_haas",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/jorgecis/remotsy_haas/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

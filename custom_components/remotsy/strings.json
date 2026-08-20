@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "pick_implementation": {
+        "title": "Pick an authentication method"
+      },
+      "reauth_confirm": {
+        "title": "[%key:common::config_flow::title::reauth%]",
+        "description": "The Remotsy integration needs to link your account again."
+      }
+    },
+    "abort": {
+      "already_configured": "This Remotsy account is already set up.",
+      "authorize_url_timeout": "Timeout generating the authorize URL.",
+      "cannot_connect": "Could not reach the Remotsy API.",
+      "missing_configuration": "The Remotsy integration is not configured. Add an application credential first.",
+      "missing_credentials": "The integration requires application credentials.",
+      "no_account": "The token does not belong to any Remotsy account.",
+      "no_url_available": "No URL available. See the documentation for more information.",
+      "oauth_error": "Received invalid token data.",
+      "oauth_failed": "Error while getting the token.",
+      "oauth_timeout": "Timeout resolving the OAuth token.",
+      "oauth_unauthorized": "OAuth authorization error while obtaining the access token.",
+      "reauth_successful": "Your account was linked again.",
+      "user_rejected_authorize": "Authorization was declined: {error}",
+      "wrong_account": "Sign in with the same Remotsy account you linked before."
+    },
+    "create_entry": {
+      "default": "Your Remotsy account is linked."
+    }
+  },
+  "application_credentials": {
+    "description": "Register an OAuth2 client for Home Assistant in the Remotsy admin console ({console_url}) with **{redirect_url}** as its redirect URI, then paste the client ID and the secret it hands you. The secret is shown once."
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Cloud connection"
+      }
+    },
+    "button": {
+      "firmware_update": {
+        "name": "Install firmware update"
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "No Remotsy device matches {device_id}."
+    },
+    "entry_not_loaded": {
+      "message": "The Remotsy account of that device is not loaded."
+    },
+    "no_power_key": {
+      "message": "The remote {remote} has no power key, so it cannot be turned on or off. Use remote.send_command with one of its keys."
+    },
+    "unknown_command": {
+      "message": "The remote {remote} has no key called {command}. Available keys: {commands}."
+    }
+  },
+  "services": {
+    "send_rf": {
+      "name": "Send RF frame",
+      "description": "Replays a 433MHz frame through the board's radio. With neither pulses nor a Princeton code, the board repeats the last frame it learned.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Remotsy board that transmits."
+        },
+        "pulses": {
+          "name": "Pulses",
+          "description": "Signed microseconds: positive is a mark, negative a space. Between 2 and 768 values, none of them zero."
+        },
+        "princeton": {
+          "name": "Princeton code",
+          "description": "Fixed code of a PT2262 style remote, from 1 to 16777215."
+        },
+        "te": {
+          "name": "Base time",
+          "description": "Length of the Princeton base pulse in microseconds."
+        },
+        "repeat": {
+          "name": "Repeats",
+          "description": "How many times the frame goes out. Fixed code receivers expect several."
+        },
+        "gap_ms": {
+          "name": "Gap",
+          "description": "Pause between repeats, in milliseconds."
+        }
+      }
+    },
+    "learn_rf": {
+      "name": "Learn RF frame",
+      "description": "Asks the board to listen for a 433MHz frame for about ten seconds. What it hears is published on its MQTT topic, not returned to Home Assistant.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Remotsy board that listens."
+        }
+      }
+    },
+    "set_record_mode": {
+      "name": "Set record mode",
+      "description": "Puts the board into infrared record mode, or takes it back to normal.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The Remotsy board to switch."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "record to capture codes, normal to go back to sending them."
+        }
+      }
+    }
+  }
+}

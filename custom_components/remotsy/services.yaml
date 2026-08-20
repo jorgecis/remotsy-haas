@@ -1,0 +1,61 @@
+send_rf:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: remotsy
+    pulses:
+      example: "[350, -1050, 1050, -350]"
+      selector:
+        object:
+    princeton:
+      example: "5592405"
+      selector:
+        text:
+    te:
+      default: 275
+      selector:
+        number:
+          min: 50
+          max: 2000
+          unit_of_measurement: "µs"
+          mode: box
+    repeat:
+      default: 8
+      selector:
+        number:
+          min: 1
+          max: 64
+          mode: box
+    gap_ms:
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 5000
+          unit_of_measurement: ms
+          mode: box
+
+learn_rf:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: remotsy
+
+set_record_mode:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: remotsy
+    mode:
+      required: true
+      selector:
+        select:
+          options:
+            - record
+            - normal
